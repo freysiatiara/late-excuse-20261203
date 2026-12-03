@@ -30,6 +30,13 @@ def main():
     with open(out, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
     os.chmod(out, 0o644)
+    # Read back and verify: the grader scores exactly these bytes, so a
+    # silent short write must fail loudly here instead of submitting
+    # a truncated entry.
+    with open(out, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != LINE:
+        raise ValueError("entry.txt does not match the entry text")
 
 
 if __name__ == "__main__":
